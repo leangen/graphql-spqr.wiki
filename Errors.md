@@ -62,3 +62,4 @@ To disable this check and treat all missing types as Object, use:
 schemaGenerator.withResolverBuilders(
             new AnnotatedResolverBuilder().withTypeTransformer(new DefaultTypeTransformer(true, true)))
 ```
+This configures the `DefaultTypeTransformer` to treat all raw types and unresolvable type variables as `Object` (and `Object` type is by default mapped to a complex scalar).
