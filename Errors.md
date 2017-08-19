@@ -1,0 +1,55 @@
+# Errors
+
+This page lists commonly encountered exceptions, their detailed descriptions and possible solutions.
+
+## TypeMappingException
+
+### Field or method type incomplete
+
+If the mapping process encounters a field or a method of a type that is:
+* missing generic type parameters (e.g. `List` instead of `List<Item>`)
+* an unbounded wildcard type (e.g. `List<?>`)
+* an unresolved type variable (e.g. `List<T>` where `T` is unresolvable)
+a `TypeMappingException` will be thrown by default.
+
+Examples:
+
+```java
+public class ItemHolder<T> {
+
+    public T[] getItems() {...}
+
+    public List getItemNames() {...}
+}
+
+GraphQLSchema schema = new GraphQLSchemaGenerator()
+                .withOperationsFromSingleton(new ItemHolder<Book>()) //no explicit singleton type provided
+                .generate();
+```
+
+1. In this case, the `items` field is impossible to map because the type of `T` (`Book` in the example) is lost due to [type erasure](http://www.baeldung.com/java-type-erasure) before the mapper can get a hold of it.  
+To solve this, provide the type explicitly when registering an instance:
+
+```java
+//using TypeToken
+schemaGenerator.withOperationsFromSingleton(new ItemHolder<Book>(), new TypeToken<ItemHolder<Book>>(){}.getType())
+```
+or
+
+```java
+//dynamically constructing the type
+schemaGenerator.withOperationsFromSingleton(new ItemHolder<Book>(), TypeFactory.parameterizedClass(ItemHolder.class, Book.class))
+```
+
+The first approach uses the [THC pattern](http://gafter.blogspot.nl/2006/12/super-type-tokens.html) to provide a type literal.  
+The second approach can be used when the type has to be [constructed dynamically](https://github.com/leangen/geantyref#creating-types-dynamically-using-typefactory).
+
+If the type should also contain annotations e.g. `ItemHolder<@GraphQLNonNull Book>`, a similar technique can be used:
+
+```java
+//HAS TO BE DECLARED AT THE TOP LEVEL AND NOT INLINE DUE TO [A BUG IN JDK8](https://stackoverflow.com/questions/39952812/why-annotation-on-generic-type-argument-is-not-visible-for-nested-type)
+private static final AnnotatedType beanType = new TypeToken<ItemHolder<@GraphQLNonNull Book>>(){}.getAnnotatedType();
+//using TypeToken
+schemaGenerator.withOperationsFromSingleton(new ItemHolder<Book>(), beanType)
+```
+`AnnotatedType`s can also be constructed dynamically using [`TypeFactory`](https://github.com/leangen/geantyref#creating-annotated-types-dynamically-using-typefactory).
