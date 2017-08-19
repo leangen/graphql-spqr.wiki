@@ -4,7 +4,7 @@ This page lists commonly encountered exceptions, their detailed descriptions and
 
 ## TypeMappingException
 
-### Member type incomplete
+### Ambiguous member type
 
 If the mapping process encounters a field or a method of a type that is:
 * missing generic type parameters (e.g. `List` instead of `List<Item>`)
