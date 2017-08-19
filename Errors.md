@@ -54,3 +54,5 @@ private static final AnnotatedType beanType = new TypeToken<ItemHolder<@GraphQLN
 schemaGenerator.withOperationsFromSingleton(new ItemHolder<Book>(), beanType)
 ```
 `AnnotatedType`s can also be constructed dynamically using [`TypeFactory`](https://github.com/leangen/geantyref#creating-annotated-types-dynamically-using-typefactory).
+
+### Ambiguous method parameter type
