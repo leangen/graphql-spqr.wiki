@@ -4,7 +4,7 @@ This page lists commonly encountered exceptions, their detailed descriptions and
 
 ## TypeMappingException
 
-### Field or method type incomplete
+### Member type incomplete
 
 If the mapping process encounters a field or a method of a type that is:
 * missing generic type parameters (e.g. `List` instead of `List<Item>`)
@@ -47,7 +47,8 @@ The second approach can be used when the type has to be [constructed dynamically
 If the type should also contain annotations e.g. `ItemHolder<@GraphQLNonNull Book>`, a similar technique can be used:
 
 ```java
-//HAS TO BE DECLARED AT THE TOP LEVEL AND NOT INLINE DUE TO [A BUG IN JDK8](https://stackoverflow.com/questions/39952812/why-annotation-on-generic-type-argument-is-not-visible-for-nested-type)
+//HAS TO BE DECLARED AT THE TOP LEVEL AND NOT INLINE DUE TO A BUG IN JDK8:
+//https://stackoverflow.com/questions/39952812/why-annotation-on-generic-type-argument-is-not-visible-for-nested-type
 private static final AnnotatedType beanType = new TypeToken<ItemHolder<@GraphQLNonNull Book>>(){}.getAnnotatedType();
 //using TypeToken
 schemaGenerator.withOperationsFromSingleton(new ItemHolder<Book>(), beanType)
