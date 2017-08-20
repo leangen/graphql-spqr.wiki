@@ -12,7 +12,7 @@ If the mapping process encounters a field or a method of a type that is:
 * an unresolved type variable (e.g. `List<T>` where `T` is unresolvable)
 a `TypeMappingException` will be thrown by default.
 
-Examples:
+*Example:*
 
 ```java
 public class ItemHolder<T> {
@@ -68,7 +68,7 @@ This configures the `DefaultTypeTransformer` to treat all raw types and unresolv
 
 If an operation has multiple resolver methods with different return types, a `TypeMappingException` is thrown by default as this situation usually arises out of accidental misconfiguration rather than intention.
 
-Example:
+*Example:*
 
 ```java
 @GraphQLQuery(name = "numbers")
@@ -81,6 +81,6 @@ In this example, both methods resolve the same query, `numbers`, but they return
 
 If this is intentional, GraphQL SPQR can be configured to automatically infer the most specific common super type and use that for mapping. For the example above, the inferred type would be `AbstractList<Number>`. This is disabled by default because it can lead to surprising results if used unconsciously.
 
-Solution:
+*Solution:*
 
 To enable type inference, call e.g. `GraphQLSchemaGenerator#withOperationBuilder(new DefaultOperationBuilder(true, false))` when generating the schema. This will still result in an exception is the detected types have no common ancestors except `Object`. To allow `Object` as the result of inference, use `new DefaultOperationBuilder(true, true)`.
