@@ -63,3 +63,24 @@ schemaGenerator.withResolverBuilders(
             new AnnotatedResolverBuilder().withTypeTransformer(new DefaultTypeTransformer(true, true)))
 ```
 This configures the `DefaultTypeTransformer` to treat all raw types and unresolvable type variables as `Object` (and `Object` type is by default mapped to a complex scalar).
+
+### Operation with multiple resolver methods with different types
+
+If an operation has multiple resolver methods with different return types, a `TypeMappingException` is thrown by default as this situation usually arises out of accidental misconfiguration rather than intention.
+
+Example:
+
+```java
+@GraphQLQuery(name = "numbers")
+public ArrayList<Long> getLongs(String paramOne) {...}
+
+@GraphQLQuery(name = "numbers")
+public LinkedList<Double> getDoubles(String paramTwo) {...}
+```
+In this example, both methods resolve the same query, `numbers`, but they return different types.
+
+If this is intentional, GraphQL SPQR can be configured to automatically infer the most specific common super type and use that for mapping. For the example above, the inferred type would be `AbstractList<Number>`. This is disabled by default because it can lead to surprising results if used unconsciously.
+
+Solution:
+
+To enable type inference, call e.g. `GraphQLSchemaGenerator#withOperationBuilder(new DefaultOperationBuilder(true, false))` when generating the schema. This will still result in an exception is the detected types have no common ancestors except `Object`. To allow `Object` as the result of inference, use `new DefaultOperationBuilder(true, true)`.
