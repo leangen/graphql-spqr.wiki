@@ -89,4 +89,5 @@ To enable type inference, call e.g.
 GraphQLSchemaGenerator#withOperationBuilder(new DefaultOperationBuilder(DefaultOperationBuilder.TypeInference.LIMITED));
 ```
 
-when generating the schema. This will still result in an exception if the detected types have no common ancestors except `Object`, `Cloneable`, `Serializable`, `Comparable` or `Annotation`. To allow unrelated types and treat them as `Object`, use `TypeInference.UNLIMITED` instead.
+when generating the schema. This will still result in an exception if the detected types have no common ancestors except `Object`, `Cloneable`, `Serializable`, `Comparable` or `Annotation`.  
+To allow unrelated types and treat them as `Object`, use `TypeInference.UNLIMITED` instead.
