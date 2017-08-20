@@ -83,4 +83,10 @@ If this is intentional, GraphQL SPQR can be configured to automatically infer th
 
 **Solution:**
 
-To enable type inference, call e.g. `GraphQLSchemaGenerator#withOperationBuilder(new DefaultOperationBuilder(true, false))` when generating the schema. This will still result in an exception is the detected types have no common ancestors except `Object`. To allow `Object` as the result of inference, use `new DefaultOperationBuilder(true, true)`.
+To enable type inference, call e.g.
+
+```java
+GraphQLSchemaGenerator#withOperationBuilder(new DefaultOperationBuilder(DefaultOperationBuilder.TypeInference.LIMITED));
+```
+
+when generating the schema. This will still result in an exception if the detected types have no common ancestors except `Object`, `Cloneable`, `Serializable`, `Comparable` or `Annotation`. To allow unrelated types and treat them as `Object`, use `TypeInference.UNLIMITED` instead.
