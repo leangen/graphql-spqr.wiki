@@ -91,3 +91,21 @@ GraphQLSchemaGenerator#withOperationBuilder(new DefaultOperationBuilder(DefaultO
 
 when generating the schema. This will still result in an exception if the detected types have no common ancestors except `Object`, `Cloneable`, `Serializable`, `Comparable` or `Annotation`.  
 To allow unrelated types and treat them as `Object`, use `TypeInference.UNLIMITED` instead.
+
+### Dynamic proxies
+
+Spring and other frameworks implement their features by wrapping POJOs into dynamically generated proxies. When such a proxy is inspected via reflection, the acquired data is likely to be misleading e.g. their class usually belongs to the default (nameless) package, unlike the original class. For this reason it is necessary to provide the correct type explicitly when registering such beans with the schema generator.
+
+**Solution:**
+
+Use the two (or three) argument version of `withOperationsFromSingleton` to provide the type explicitly:
+
+```java
+schemaGenerator.withOperationsFromSingleton(bookServiceBean, BookService.class)
+```
+
+or, if the type is generic (and/or requires annotations), use `TypeToken` or `TypeFactory`:
+
+```java
+schemaGenerator.withOperationsFromSingleton(genericServiceBean, new TypeToken<GenericService<Book>>(){}.getType())
+```
