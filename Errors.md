@@ -94,7 +94,7 @@ To allow unrelated types and treat them as `Object`, use `TypeInference.UNLIMITE
 
 ### Dynamic proxies
 
-Spring and other frameworks implement their features by wrapping POJOs into dynamically generated proxies. When such a proxy is inspected via reflection, the acquired data is likely to be misleading e.g. their class usually belongs to the default (nameless) package, unlike the original class. For this reason it is necessary to provide the correct type explicitly when registering such beans with the schema generator.
+Spring and other frameworks implement their features by wrapping POJOs into dynamically generated proxies. When a proxied instance is inspected via reflection, the acquired information is likely to be misleading e.g. their class usually belongs to the default (nameless) package, unlike the original class. For this reason it is necessary to provide the correct type explicitly when registering such beans with the schema generator.
 
 **Solution:**
 
