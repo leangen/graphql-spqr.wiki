@@ -109,3 +109,21 @@ or, if the type is generic (and/or requires annotations), use `TypeToken` or `Ty
 ```java
 schemaGenerator.withOperationsFromSingleton(genericServiceBean, new TypeToken<GenericService<Book>>(){}.getType())
 ```
+
+### Generic top-level singletons
+
+When an instance used in `withOperationsFromSingleton` is of a generic type e.g. `GenericService<Book>`, the full type must be provided explicitly, because in most cases the generic type information can not be extracted via reflection.
+
+**Solution:**
+
+Use the two (or three) argument version of `withOperationsFromSingleton` to provide the type explicitly:
+
+```java
+schemaGenerator.withOperationsFromSingleton(bookServiceBean, BookService.class)
+```
+
+or, if the type is generic (and/or requires annotations), use `TypeToken` or `TypeFactory`:
+
+```java
+schemaGenerator.withOperationsFromSingleton(genericServiceBean, new TypeToken<GenericService<Book>>(){}.getType())
+```
