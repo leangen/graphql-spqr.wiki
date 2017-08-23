@@ -58,7 +58,7 @@ GraphQLSchema schema = new GraphQLSchemaGenerator()
     ```
     `AnnotatedType`s can also be constructed dynamically using [`TypeFactory`](https://github.com/leangen/geantyref#creating-annotated-types-dynamically-using-typefactory).
 
-* Similarly, the `itemNames` field is impossible to map because it is completely missing the generic type of `List`. In case specifying the full type is impractical (e.g. the source is not available or modifiable), it is possible transform the type prior to mapping.
+* Similarly, the `itemNames` field is impossible to map because it is completely missing the generic type of `List`. In case specifying the full type is impractical (e.g. the source is not available or modifiable), it is possible to transform the type prior to mapping.
 
     **Solution:**
 
