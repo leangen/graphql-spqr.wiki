@@ -74,8 +74,7 @@ GraphQLSchema schema = new GraphQLSchemaGenerator()
     
     ```java
     schemaGenerator.withResolverBuilders(
-            new AnnotatedResolverBuilder()
-                .withTypeTransformer(transformer) //replace ambiguous field and method types
+            new AnnotatedResolverBuilder(transformer) //supply the customized transformer
                 .withFilters(...)) //usual customizations
     ```
 
@@ -102,9 +101,7 @@ E.g.
 TypeTransformer transformer = new DefaultTypeTransformer(true, true);
 schemaGenerator
     .withResolverBuilders(
-        new AnnotatedResolverBuilder()
-            .withTypeTransformer(transformer) //replace ambiguous field and method types, as above
-            .withResolverArgumentBuilder(new AnnotatedArgumentBuilder(transformer)) //replace ambiguous method parameter types
+        new AnnotatedResolverBuilder(transformer)  //supply the customized transformer
             .withFilters(...)) //usual customizations
 ```
 
