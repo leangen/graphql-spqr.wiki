@@ -55,12 +55,19 @@ schemaGenerator.withOperationsFromSingleton(new ItemHolder<Book>(), beanType)
 ```
 `AnnotatedType`s can also be constructed dynamically using [`TypeFactory`](https://github.com/leangen/geantyref#creating-annotated-types-dynamically-using-typefactory).
 
+2. To treat all missing argument as `Object` or apply custom type transformation logic, supply a `TypeTransformer`:
+
+```java
+schemaGenerator
+    .withResolverBuilders(
+        new AnnotatedResolverBuilder()
+            .withTypeTransformer(new DefaultTypeTransformer(true, true))) //replace ambiguous filed and method types
+```
+
 ### Ambiguous method parameter type
 To disable this check and treat all missing types as `Object`, use:
 
 ```java
-schemaGenerator.withResolverBuilders(
-            new AnnotatedResolverBuilder().withTypeTransformer(new DefaultTypeTransformer(true, true)))
 TypeTransformer transformer = new DefaultTypeTransformer(true, true);
 schemaGenerator
     .withResolverBuilders(
