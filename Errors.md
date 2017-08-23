@@ -73,8 +73,11 @@ GraphQLSchema schema = new GraphQLSchemaGenerator()
     E.g.
     
     ```java
-    schemaGenerator.withResolverBuilders(
-            new AnnotatedResolverBuilder(transformer) //supply the customized transformer
+    TypeTransformer transformer = new DefaultTypeTransformer(true, true);
+    schemaGenerator
+        .withTypeTransformer(transformer) //change the default transformer
+        .withResolverBuilders(
+            new AnnotatedResolverBuilder(transformer) //supply the transformer to the customized builder as well
                 .withFilters(...)) //usual customizations
     ```
 
@@ -100,8 +103,9 @@ E.g.
 ```java
 TypeTransformer transformer = new DefaultTypeTransformer(true, true);
 schemaGenerator
+    .withTypeTransformer(transformer) //change the default transformer
     .withResolverBuilders(
-        new AnnotatedResolverBuilder(transformer)  //supply the customized transformer
+        new AnnotatedResolverBuilder(transformer)  //supply the transformer to the customized builder as well
             .withFilters(...)) //usual customizations
 ```
 
