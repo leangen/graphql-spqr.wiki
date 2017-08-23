@@ -27,7 +27,7 @@ GraphQLSchema schema = new GraphQLSchemaGenerator()
                 .generate();
 ```
 
-1. In this case, the `items` field is impossible to map because the type of `T` (`Book` in the example) is lost due to [type erasure](http://www.baeldung.com/java-type-erasure) before the mapper can get a hold of it.  
+* In this case, the `items` field is impossible to map because the type of `T` (`Book` in the example) is lost due to [type erasure](http://www.baeldung.com/java-type-erasure) before the mapper can get a hold of it.
 To solve this, provide the type explicitly when registering an instance:
 
 ```java
@@ -55,27 +55,47 @@ schemaGenerator.withOperationsFromSingleton(new ItemHolder<Book>(), beanType)
 ```
 `AnnotatedType`s can also be constructed dynamically using [`TypeFactory`](https://github.com/leangen/geantyref#creating-annotated-types-dynamically-using-typefactory).
 
-2. To treat all missing argument as `Object` or apply custom type transformation logic, supply a `TypeTransformer`:
+* Similarly, the `itemNames` field is impossible to map because it is completely missing the generic type of `List`. In case specifying the full type is impractical (e.g. the source is not available or modifiable), it is possible transform the type prior to mapping.
+
+To treat all missing argument as `Object` or apply custom type transformation logic, supply a `TypeTransformer`:
 
 ```java
-schemaGenerator
-    .withResolverBuilders(
+schemaGenerator.withTypeTransformer(new DefaultTypeTransformer(true, true)) //replace raw and unbounded type with Object
+```
+**If any of the `ResolverBuilder`s is customized, the type transformer has to be applied to it explicitly.**
+E.g.
+
+```java
+schemaGenerator.withResolverBuilders(
         new AnnotatedResolverBuilder()
-            .withTypeTransformer(new DefaultTypeTransformer(true, true))) //replace ambiguous filed and method types
+            .withTypeTransformer(transformer) //replace ambiguous field and method types
+            .withFilters(...)) //usual customizations
 ```
 
 ### Ambiguous method parameter type
-To disable this check and treat all missing types as `Object`, use:
+
+Similarly to above, if the full type of a method parameter can not be detected from the declaring type, nor is it practical to directly declare it, it is possible to transform the type prior to mapping.
+
+E.g. to treat all missing types as `Object`, use:
+
+```java
+schemaGenerator.withTypeTransformer(new DefaultTypeTransformer(true, true)) //replace raw and unbounded types with Object
+```
+
+This configures the `DefaultTypeTransformer` to treat all raw types and unresolvable type variables as `Object` (and `Object` type is by default mapped to a complex scalar).
+
+**If any of the `ResolverBuilder`s is customized, the type transformer has to be applied to it explicitly.**
+E.g.
 
 ```java
 TypeTransformer transformer = new DefaultTypeTransformer(true, true);
 schemaGenerator
     .withResolverBuilders(
         new AnnotatedResolverBuilder()
-            .withTypeTransformer(transformer) //replace ambiguous filed and method types, as above
-            .withResolverArgumentBuilder(new AnnotatedArgumentBuilder(transformer))) //replace ambiguous method parameter types
+            .withTypeTransformer(transformer) //replace ambiguous field and method types, as above
+            .withResolverArgumentBuilder(new AnnotatedArgumentBuilder(transformer)) //replace ambiguous method parameter  types
+            .withFilters(...)) //usual customizations
 ```
-This configures the `DefaultTypeTransformer` to treat all raw types and unresolvable type variables as `Object` (and `Object` type is by default mapped to a complex scalar).
 
 ### Operation with multiple resolver methods with different types
 
