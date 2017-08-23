@@ -81,7 +81,7 @@ GraphQLSchema schema = new GraphQLSchemaGenerator()
 
 ### Ambiguous method parameter type
 
-Similarly to above, if the full type of a method parameter can not be detected from the declaring type, nor is it practical to directly declare the full type, it is possible to transform the type prior to mapping.
+Similarly to [the above](#ambiguous-member-type), if the full type of a method parameter can not be detected from the declaring type, nor is it practical to directly declare the full type, it is possible to transform the type prior to mapping.
 
 **Solution:**
 
