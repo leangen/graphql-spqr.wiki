@@ -82,19 +82,6 @@ schemaGenerator.withTypeTransformer(new DefaultTypeTransformer(true, true)) //re
 
 This configures the `DefaultTypeTransformer` to treat all raw types and unresolvable type variables as `Object` (and `Object` type is by default mapped to a complex scalar).
 
-**Note:**
-
-If any of the `ResolverBuilder`s is customized, the type transformer has to be applied to it explicitly.  
-E.g.
-
-```java
-TypeTransformer transformer = new DefaultTypeTransformer(true, true);
-schemaGenerator
-    .withTypeTransformer(transformer) //change the default transformer
-    .withResolverBuilders(
-        new AnnotatedResolverBuilder(transformer)  //supply the transformer to the customized builder as well
-            .withFilters(...)) //usual customizations
-```
 
 ### Operation with multiple resolver methods of different types
 
