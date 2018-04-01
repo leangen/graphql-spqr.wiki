@@ -67,19 +67,6 @@ GraphQLSchema schema = new GraphQLSchemaGenerator()
     ```java
     schemaGenerator.withTypeTransformer(new DefaultTypeTransformer(true, true)) //replace raw and unbounded type with Object
     ```
-    **Note:**
-    
-    If any of the `ResolverBuilder`s is customized, the type transformer has to be applied to it explicitly.  
-    E.g.
-    
-    ```java
-    TypeTransformer transformer = new DefaultTypeTransformer(true, true);
-    schemaGenerator
-        .withTypeTransformer(transformer) //change the default transformer
-        .withResolverBuilders(
-            new AnnotatedResolverBuilder(transformer) //supply the transformer to the customized builder as well
-                .withFilters(...)) //usual customizations
-    ```
 
 ### Ambiguous method parameter type
 
