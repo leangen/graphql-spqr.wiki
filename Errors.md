@@ -146,3 +146,14 @@ or, if the type is generic (and/or requires annotations), use `TypeToken` or `Ty
 ```java
 schemaGenerator.withOperationsFromSingleton(genericServiceBean, new TypeToken<GenericService<Book>>(){}.getType())
 ```
+
+## Runtime exceptions
+
+### Derived types
+
+If an `OutputConverter` delegates to other converters via `ResolutionEnvironment#convertOutput(Object, AnnotatedType)`, it must implement the `DelegatingOutputConverter` interface. This assures that the types needed for delegation (the 2nd argument to `ResolutionEnvironment#convertOutput`) are derived and cached during schema initialization and not during query execution. This is important because type derivation is usually expensive and introduces a significant overhead.
+
+While converting a value, the converter can obtain the cached derived types via `ResolutionEnvironment#getDerived(AnnotatedType)` (or `ResolutionEnvironment#getDerived(AnnotatedType, int)`).
+If the converter does not implement `DelegatingOutputConverter` or returns no types from `getDerivedTypes`, calling `ResolutionEnvironment#getDerived` will result in an empty list or an exception.
+
+See [#250](https://github.com/leangen/graphql-spqr/issues/250) for more details.
